@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EAGLE — Himalayan Golden Eagle 3D Character</title>
+  <style>
+    :root {
+      --bg: #0c0f14;
+      --panel: rgba(18, 22, 30, 0.86);
+      --border: rgba(214, 162, 72, 0.28);
+      --gold: #d6a248;
+      --text: #eef1f6;
+      --muted: #98a2b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 35%, #1d2432 0%, var(--bg) 75%);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+    }
+    .hud-header {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      max-width: 360px;
+    }
+    .hud-header h1 {
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .hud-header p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+    .stats-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 0.70rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(214, 162, 72, 0.14);
+      border: 1px solid rgba(214, 162, 72, 0.35);
+      color: #f4d38e;
+    }
+    .hud-controls {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      bottom: 16px;
+      width: 280px;
+      z-index: 10;
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .section-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button, a.dl-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      text-align: left;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    button:hover, a.dl-btn:hover {
+      border-color: var(--gold);
+      background: rgba(214, 162, 72, 0.16);
+    }
+    button.active {
+      background: rgba(214, 162, 72, 0.25);
+      border-color: var(--gold);
+      color: #ffe2a8;
+      font-weight: 600;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--gold);
+    }
+    #loading-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: rgba(12, 15, 20, 0.92);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--gold);
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(214, 162, 72, 0.25);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 768px) {
+      .hud-controls {
+        top: auto;
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+        max-height: 40vh;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loading-overlay">
+    <div class="spinner"></div>
+    <div id="loading-text">Loading Golden Eagle 3D Model...</div>
+  </div>
+
+  <div id="canvas-container"></div>
+
+  <div class="hud-header">
+    <h1>EAGLE — Golden Eagle</h1>
+    <p><em>Aquila chrysaetos daphanea</em> (Darjeeling Himalayan Character). Drag to orbit, scroll to zoom, right-drag to pan.</p>
+    <div class="stats-row">
+      <span class="badge" id="stat-tris">11,464 Tris (LOD0)</span>
+      <span class="badge">38 Bones</span>
+      <span class="badge">11 Animations</span>
+      <span class="badge">2.10m Wingspan</span>
+    </div>
+  </div>
+
+  <div class="hud-controls">
+    <div>
+      <div class="section-title">LOD Level</div>
+      <div class="btn-row">
+        <button class="lod-btn active" data-file="exports/golden_eagle.glb" data-tris="11,464 Tris (LOD0)">LOD0</button>
+        <button class="lod-btn" data-file="exports/golden_eagle_lod1.glb" data-tris="7,289 Tris (LOD1)">LOD1</button>
+        <button class="lod-btn" data-file="exports/golden_eagle_lod2.glb" data-tris="5,232 Tris (LOD2)">LOD2</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Playback &amp; View</div>
+      <div class="btn-row" style="margin-bottom:8px;">
+        <button id="btn-play" class="active">Pause</button>
+        <button id="btn-rotate">Auto-Rotate</button>
+        <button id="btn-wire">Wireframe</button>
+      </div>
+      <div class="slider-row">
+        <span>Speed</span>
+        <input id="speed-slider" type="range" min="0.1" max="2.0" step="0.1" value="1.0" />
+        <span id="speed-val">1.0x</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Camera Presets</div>
+      <div class="btn-row">
+        <button class="cam-btn" data-pos="1.1,0.75,1.45">3/4 Hero</button>
+        <button class="cam-btn" data-pos="0,0.45,2.4">Front</button>
+        <button class="cam-btn" data-pos="2.2,0.45,0">Side</button>
+        <button class="cam-btn" data-pos="0,2.5,0.1">Top</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title">Animations (11 Actions)</div>
+      <div class="btn-grid" id="anim-list"></div>
+    </div>
+
+    <div>
+      <div class="section-title">Downloads</div>
+      <div class="btn-row">
+        <a class="dl-btn" href="exports/golden_eagle.glb" download>GLB (LOD0)</a>
+        <a class="dl-btn" href="exports/golden_eagle.obj" download>OBJ</a>
+        <a class="dl-btn" href="blender/golden_eagle_master.blend" download>.BLEND</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const container = document.getElementById('canvas-container');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.05, 50);
+    camera.position.set(1.1, 0.75, 1.45);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.25;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0.36, 0);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+
+    // Studio Himalayan Lighting
+    scene.add(new THREE.HemisphereLight(0xdbe8ff, 0x3b2f26, 1.35));
+    const keyLight = new THREE.DirectionalLight(0xfff4e0, 2.4);
+    keyLight.position.set(2.5, 4.0, 3.0);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0x9ec5ff, 1.2);
+    rimLight.position.set(-2.5, 1.8, -3.0);
+    scene.add(rimLight);
+
+    const grid = new THREE.GridHelper(4, 20, 0x444c5c, 0x222732);
+    scene.add(grid);
+
+    const loader = new GLTFLoader();
+    let currentModel = null;
+    let mixer = null;
+    let currentAction = null;
+    let isPlaying = true;
+    let wireframeMode = false;
+    let activeAnimName = '01_Idle_Standing';
+
+    const animListEl = document.getElementById('anim-list');
+    const overlay = document.getElementById('loading-overlay');
+    const loadingText = document.getElementById('loading-text');
+
+    function playClip(clips, nameMatch) {
+      if (!mixer || !clips.length) return;
+      const clip = clips.find(c => c.name.includes(nameMatch)) || clips[0];
+      if (!clip) return;
+      if (currentAction) currentAction.fadeOut(0.2);
+      const next = mixer.clipAction(clip);
+      next.reset().fadeIn(0.2).play();
+      next.paused = !isPlaying;
+      currentAction = next;
+      activeAnimName = clip.name;
+      document.querySelectorAll('.anim-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.clip === clip.name);
+      });
+    }
+
+    function loadModel(url, trisLabel) {
+      overlay.style.display = 'flex';
+      loadingText.textContent = `Loading ${url}...`;
+      loader.load(url, (gltf) => {
+        if (currentModel) scene.remove(currentModel);
+        currentModel = gltf.scene;
+        currentModel.traverse(obj => {
+          if (obj.isMesh && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(m => { m.wireframe = wireframeMode; });
+          }
+        });
+        scene.add(currentModel);
+        document.getElementById('stat-tris').textContent = trisLabel;
+
+        mixer = new THREE.AnimationMixer(currentModel);
+        const clips = gltf.animations || [];
+        animListEl.innerHTML = '';
+        clips.forEach(clip => {
+          const btn = document.createElement('button');
+          btn.className = 'anim-btn';
+          btn.dataset.clip = clip.name;
+          btn.textContent = clip.name.replace('_GoldenEagle_Armature', '').replaceAll('_', ' ');
+          btn.onclick = () => playClip(clips, clip.name);
+          animListEl.appendChild(btn);
+        });
+        playClip(clips, activeAnimName);
+        overlay.style.display = 'none';
+      }, undefined, (err) => {
+        loadingText.textContent = 'Error loading GLB: ' + err.message;
+      });
+    }
+
+    loadModel('exports/golden_eagle.glb', '11,464 Tris (LOD0)');
+
+    document.querySelectorAll('.lod-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.lod-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadModel(btn.dataset.file, btn.dataset.tris);
+      };
+    });
+
+    document.getElementById('btn-play').onclick = (e) => {
+      isPlaying = !isPlaying;
+      if (currentAction) currentAction.paused = !isPlaying;
+      e.target.textContent = isPlaying ? 'Pause' : 'Play';
+      e.target.classList.toggle('active', isPlaying);
+    };
+
+    document.getElementById('btn-rotate').onclick = (e) => {
+      controls.autoRotate = !controls.autoRotate;
+      e.target.classList.toggle('active', controls.autoRotate);
+    };
+
+    document.getElementById('btn-wire').onclick = (e) => {
+      wireframeMode = !wireframeMode;
+      e.target.classList.toggle('active', wireframeMode);
+      if (currentModel) {
+        currentModel.traverse(obj => {
+          if (obj.isMesh && obj.material) {
+            const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+            mats.forEach(m => { m.wireframe = wireframeMode; });
+          }
+        });
+      }
+    };
+
+    document.getElementById('speed-slider').oninput = (e) => {
+      const v = parseFloat(e.target.value);
+      document.getElementById('speed-val').textContent = v.toFixed(1) + 'x';
+      if (mixer) mixer.timeScale = v;
+    };
+
+    document.querySelectorAll('.cam-btn').forEach(btn => {
+      btn.onclick = () => {
+        const [x, y, z] = btn.dataset.pos.split(',').map(Number);
+        camera.position.set(x, y, z);
+        controls.target.set(0, 0.36, 0);
+        controls.update();
+      };
+    });
+
+    const clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = clock.getDelta();
+      if (mixer) mixer.update(dt);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+</body>
+</html>

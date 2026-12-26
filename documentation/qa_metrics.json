@@ -1,0 +1,31 @@
+{
+  "glb_path": "/home/antigravity/EAGLE_GOLDEN_EAGLE/exports/golden_eagle.glb",
+  "glb_size_mb": 14.73,
+  "mesh_objects": 22,
+  "armatures": 1,
+  "bones": 38,
+  "vertices": 8436,
+  "triangles": 11464,
+  "materials": 9,
+  "embedded_images": 16,
+  "actions_count": 11,
+  "actions": [
+    "01_Idle_Standing_GoldenEagle_Armature",
+    "02_Head_Movement_GoldenEagle_Armature",
+    "03_Looking_Around_GoldenEagle_Armature",
+    "04_Walking_GoldenEagle_Armature",
+    "05_Wing_Stretching_GoldenEagle_Armature",
+    "06_Wing_Flapping_GoldenEagle_Armature",
+    "07_Take_Off_GoldenEagle_Armature",
+    "08_Gliding_GoldenEagle_Armature",
+    "09_Soaring_GoldenEagle_Armature",
+    "10_Diving_GoldenEagle_Armature",
+    "11_Landing_GoldenEagle_Armature"
+  ],
+  "dimensions_m": {
+    "wingspan_x": 2.095,
+    "length_y": 2.0,
+    "height_z": 2.0
+  },
+  "symmetry_x_diff_m": 0.0001
+}

@@ -1,0 +1,72 @@
+{
+  "character": "Golden Eagle (Aquila chrysaetos daphanea)",
+  "fps": 24,
+  "actions": [
+    {
+      "name": "01_Idle_Standing",
+      "frame_start": 1,
+      "frame_end": 60,
+      "looping": true
+    },
+    {
+      "name": "02_Head_Movement",
+      "frame_start": 1,
+      "frame_end": 60,
+      "looping": true
+    },
+    {
+      "name": "03_Looking_Around",
+      "frame_start": 1,
+      "frame_end": 90,
+      "looping": true
+    },
+    {
+      "name": "04_Walking",
+      "frame_start": 1,
+      "frame_end": 48,
+      "looping": true
+    },
+    {
+      "name": "05_Wing_Stretching",
+      "frame_start": 1,
+      "frame_end": 75,
+      "looping": false
+    },
+    {
+      "name": "06_Wing_Flapping",
+      "frame_start": 1,
+      "frame_end": 32,
+      "looping": true
+    },
+    {
+      "name": "07_Take_Off",
+      "frame_start": 1,
+      "frame_end": 48,
+      "looping": false
+    },
+    {
+      "name": "08_Gliding",
+      "frame_start": 1,
+      "frame_end": 60,
+      "looping": true
+    },
+    {
+      "name": "09_Soaring",
+      "frame_start": 1,
+      "frame_end": 72,
+      "looping": true
+    },
+    {
+      "name": "10_Diving",
+      "frame_start": 1,
+      "frame_end": 48,
+      "looping": true
+    },
+    {
+      "name": "11_Landing",
+      "frame_start": 1,
+      "frame_end": 54,
+      "looping": false
+    }
+  ]
+}

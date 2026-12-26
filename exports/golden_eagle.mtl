@@ -1,0 +1,96 @@
+# Blender 4.0.2 MTL File: 'golden_eagle_master.blend'
+# www.blender.org
+
+newmtl Mat_Eagle_Beak
+Ka 1.000000 1.000000 1.000000
+Ks 0.550000 0.550000 0.550000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd beak_keratin_albedo.png
+map_Ns beak_keratin_roughness.png
+
+newmtl Mat_Eagle_Body
+Ka 1.000000 1.000000 1.000000
+Ks 0.280000 0.280000 0.280000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd feather_body_albedo.png
+map_Ns feather_body_roughness.png
+map_Bump -bm 0.650000 feather_body_normal.png
+
+newmtl Mat_Eagle_Cere
+Ns 302.500000
+Ka 1.000000 1.000000 1.000000
+Kd 0.860000 0.620000 0.080000
+Ks 0.450000 0.450000 0.450000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Mat_Eagle_Eye_Amber
+Ns 883.599976
+Ka 1.000000 1.000000 1.000000
+Ks 0.850000 0.850000 0.850000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd eye_amber_albedo.png
+
+newmtl Mat_Eagle_Eyelid
+Ns 202.500000
+Ka 1.000000 1.000000 1.000000
+Kd 0.140000 0.110000 0.090000
+Ks 0.300000 0.300000 0.300000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl Mat_Eagle_Flight
+Ka 1.000000 1.000000 1.000000
+Ks 0.300000 0.300000 0.300000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd feather_flight_albedo.png
+map_Ns feather_flight_roughness.png
+map_Bump -bm 0.800000 feather_flight_normal.png
+
+newmtl Mat_Eagle_Leg_Scales
+Ka 1.000000 1.000000 1.000000
+Ks 0.420000 0.420000 0.420000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd leg_scales_albedo.png
+map_Ns leg_scales_roughness.png
+map_Bump -bm 0.850000 leg_scales_normal.png
+
+newmtl Mat_Eagle_Nape
+Ka 1.000000 1.000000 1.000000
+Ks 0.350000 0.350000 0.350000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd feather_nape_albedo.png
+map_Ns feather_body_roughness.png
+map_Bump -bm 0.750000 feather_nape_normal.png
+
+newmtl Mat_Eagle_Talons
+Ka 1.000000 1.000000 1.000000
+Ks 0.650000 0.650000 0.650000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd talon_keratin_albedo.png
+map_Ns talon_keratin_roughness.png
